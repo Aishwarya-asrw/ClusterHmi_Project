@@ -1,0 +1,223 @@
+cmake_minimum_required(VERSION 3.20)
+
+# ============================================================
+# <LIBRARY_NAME>
+# ============================================================
+#
+# Path:
+#   workspace/ClusterHMI/<LIBRARY_NAME>
+#
+# Build Commands
+#
+# Windows:
+#   cmake -B build && cmake --build build
+#
+# Linux:
+#   cmake -B build && cmake --build build
+#
+# QNX:
+#   cmake -B build && cmake --build build
+#
+# Static Library:
+#   cmake -B build -D<LIBRARY_PREFIX>_BUILD_STATIC=ON
+#
+# Shared Library:
+#   cmake -B build -D<LIBRARY_PREFIX>_BUILD_SHARED=ON
+#
+# Qt HMI:
+#   cmake -B build -DENABLE_QT_HMI=ON
+#
+# Lua HMI:
+#   cmake -B build -DENABLE_LUA_HMI=ON
+#
+# Unity HMI:
+#   cmake -B build -DENABLE_UNITY_HMI=ON
+#
+# ============================================================
+
+project(<LIBRARY_NAME> VERSION 1.0.0 LANGUAGES C CXX)
+
+# ============================================================
+# Build Options
+#
+# Only one option should be enabled.
+#
+# Static  -> <LIBRARY_NAME>.lib
+# Shared  -> <LIBRARY_NAME>.dll + <LIBRARY_NAME>.lib
+# ============================================================
+
+option(<LIBRARY_PREFIX>_BUILD_STATIC "Build Static Library" ON)
+option(<LIBRARY_PREFIX>_BUILD_SHARED "Build Shared Library" OFF)
+
+# ============================================================
+# Platform Detection
+#
+# Detect target operating system and define
+# platform specific compiler definitions.
+# ============================================================
+
+if(WIN32)
+
+    add_compile_definitions(OS_WINDOWS)
+    set(TARGET_PLATFORM "WINDOWS")
+
+elseif(QNX)
+
+    add_compile_definitions(OS_QNX)
+    set(TARGET_PLATFORM "QNX")
+
+elseif(UNIX)
+
+    add_compile_definitions(OS_LINUX)
+    set(TARGET_PLATFORM "LINUX")
+
+else()
+
+    message(FATAL_ERROR
+        "Unsupported platform. Supported platforms are Windows, Linux and QNX")
+
+endif()
+
+# ============================================================
+# Common Include Directories
+#
+# Shared include directories used by all projects.
+# ============================================================
+
+set(SYSROOT_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/sysroot/usr/include")
+
+# ============================================================
+# Build Library
+# ============================================================
+
+if(<LIBRARY_PREFIX>_BUILD_STATIC)
+
+    add_library(<LIBRARY_NAME> STATIC
+
+        <LIBRARY_NAME>.h
+        <LIBRARY_NAME>.cpp
+
+    )
+
+elseif(<LIBRARY_PREFIX>_BUILD_SHARED)
+
+    add_library(<LIBRARY_NAME> SHARED
+
+        <LIBRARY_NAME>.h
+        <LIBRARY_NAME>.cpp
+
+    )
+
+else()
+
+    message(FATAL_ERROR
+        "Either <LIBRARY_PREFIX>_BUILD_STATIC or <LIBRARY_PREFIX>_BUILD_SHARED must be ON")
+
+endif()
+
+# ============================================================
+# Compiler Configuration
+# ============================================================
+
+target_compile_features(<LIBRARY_NAME> PUBLIC cxx_std_17)
+
+# ============================================================
+# Include Directories
+# ============================================================
+
+target_include_directories(<LIBRARY_NAME>
+    PUBLIC
+        .
+        ${SYSROOT_INCLUDE_DIR}
+)
+
+# ============================================================
+# Deploy Library To Qt HMI
+#
+# Copy generated library to:
+# deploy/qt_hmi/lib
+# ============================================================
+
+if(ENABLE_QT_HMI)
+
+    add_custom_command(TARGET <LIBRARY_NAME> POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E make_directory
+        ${CMAKE_SOURCE_DIR}/deploy/qt_hmi/lib
+
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        $<TARGET_FILE:<LIBRARY_NAME>>
+        ${CMAKE_SOURCE_DIR}/deploy/qt_hmi/lib
+
+    )
+
+endif()
+
+# ============================================================
+# Deploy Library To Lua HMI
+#
+# Copy generated library to:
+# deploy/lua_hmi/lib
+# ============================================================
+
+if(ENABLE_LUA_HMI)
+
+    add_custom_command(TARGET <LIBRARY_NAME> POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E make_directory
+        ${CMAKE_SOURCE_DIR}/deploy/lua_hmi/lib
+
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        $<TARGET_FILE:<LIBRARY_NAME>>
+        ${CMAKE_SOURCE_DIR}/deploy/lua_hmi/lib
+
+    )
+
+endif()
+
+# ============================================================
+# Deploy Library To Unity HMI
+#
+# Copy generated library to:
+# deploy/unity_hmi/lib
+# ============================================================
+
+if(ENABLE_UNITY_HMI)
+
+    add_custom_command(TARGET <LIBRARY_NAME> POST_BUILD
+
+        COMMAND ${CMAKE_COMMAND} -E make_directory
+        ${CMAKE_SOURCE_DIR}/deploy/unity_hmi/lib
+
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        $<TARGET_FILE:<LIBRARY_NAME>>
+        ${CMAKE_SOURCE_DIR}/deploy/unity_hmi/lib
+
+    )
+
+endif()
+
+# ============================================================
+# Build Summary
+#
+# Print all configuration variables used during build.
+# ============================================================
+
+message(STATUS "")
+message(STATUS "========================================")
+message(STATUS "<LIBRARY_NAME> Build Summary")
+message(STATUS "========================================")
+
+message(STATUS "<LIBRARY_PREFIX>_BUILD_STATIC = ${<LIBRARY_PREFIX>_BUILD_STATIC}")
+message(STATUS "<LIBRARY_PREFIX>_BUILD_SHARED = ${<LIBRARY_PREFIX>_BUILD_SHARED}")
+
+message(STATUS "ENABLE_QT_HMI             = ${ENABLE_QT_HMI}")
+message(STATUS "ENABLE_LUA_HMI            = ${ENABLE_LUA_HMI}")
+message(STATUS "ENABLE_UNITY_HMI          = ${ENABLE_UNITY_HMI}")
+
+message(STATUS "TARGET_PLATFORM           = ${TARGET_PLATFORM}")
+
+message(STATUS "SYSROOT_INCLUDE_DIR       = ${SYSROOT_INCLUDE_DIR}")
+
+message(STATUS "========================================")
+message(STATUS "")
