@@ -1,0 +1,78 @@
+{
+    "defaultTheme": "defaultColor",
+    "defaultViewId": 1,
+
+    "views": [
+        {
+            "viewId": 1,
+            "viewName": "twoDial"
+        },
+        {
+            "viewId": 2,
+            "viewName": "oneDial"
+        },
+        {
+            "viewId": 3,
+            "viewName": "digital"
+        }
+    ],
+
+    "themes": [
+        {
+            "themeId": 1,
+            "themeName": "classic",
+
+            "themeHighlightColor": "#00AEEF",
+            "themeDisableColor": "#404040",
+            "themeNormalColor": "#FFFFFF",
+            "themeActiveColor": "#00FF00",
+
+            "fontFamily": "arial",
+
+            "assetsPath": "classic",
+            "uiLayoutResourcePath": "classic",
+
+            "supportedViews": [1, 2, 3],
+
+            "isSupported": true
+        },
+
+        {
+            "themeId": 2,
+            "themeName": "defaultColor",
+
+            "themeHighlightColor": "#00AEEF",
+            "themeDisableColor": "#404040",
+            "themeNormalColor": "#FFFFFF",
+            "themeActiveColor": "#00FF00",
+
+            "fontFamily": "arial",
+
+            "assetsPath": "defaultColor",
+            "uiLayoutResourcePath": "defaultColor",
+
+            "supportedViews": [1, 2, 3],
+
+            "isSupported": true
+        },
+
+        {
+            "themeId": 3,
+            "themeName": "defaultImage",
+
+            "themeHighlightColor": "#00AEEF",
+            "themeDisableColor": "#404040",
+            "themeNormalColor": "#FFFFFF",
+            "themeActiveColor": "#00FF00",
+
+            "fontFamily": "arial",
+
+            "assetsPath": "defaultImage",
+            "uiLayoutResourcePath": "classic",
+
+            "supportedViews": [1, 2, 3],
+
+            "isSupported": true
+        }
+    ]
+}
