@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/uiPresenters">
         <file>Main.qml</file>
+        <file>ClusterMainView.qml</file>
     </qresource>
 </RCC>

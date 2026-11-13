@@ -14,6 +14,8 @@
 #include <unistd.h>
 #endif
 
+#include "Logger.h"
+
 using json = nlohmann::json;
 namespace fs = std::filesystem;
 
@@ -23,7 +25,7 @@ ThemeManager& ThemeManager::getInstance() {
 }
 
 ThemeManager::ThemeManager() {
-    loadConfig("");
+
 }
 
 void ThemeManager::setConfigPath(const std::string& path) {
@@ -65,11 +67,15 @@ void ThemeManager::applyFallbackDefaults() {
 }
 
 bool ThemeManager::loadConfig(const std::string& path) {
+    LOG_INFO("ThemeManager::loadConfig",path);
     m_configPath = path;
     std::string targetPath = path.empty() ? (fs::path(getExecutableDir()) / "themeConfig.json").string() : path;
 
     std::ifstream file(targetPath);
     if (!file.is_open()) {
+        LOG_INFO("ThemeManager::loadConfig failed | path: [" + path
+                 + "] | exists: " + std::to_string(std::filesystem::exists(path))
+                 + " | errno: " + std::string(std::strerror(errno)));
         applyFallbackDefaults();
         return false;
     }
@@ -122,6 +128,7 @@ bool ThemeManager::loadConfig(const std::string& path) {
 
         return true;
     } catch (...) {
+        LOG_INFO("ThemeManager::loadConfig catch error");
         applyFallbackDefaults();
         return false;
     }

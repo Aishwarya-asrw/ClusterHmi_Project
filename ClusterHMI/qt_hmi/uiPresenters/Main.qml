@@ -1,7 +1,8 @@
 import QtQuick
 import QtQuick.Window
 
-Window {
+Window
+{
     id: rootWindow
     width: 1920
     height: 720
@@ -9,5 +10,16 @@ Window {
     title: qsTr("Cluster HMI")
     color: "#000000"
 
+    function applicationInitialized()
+    {
+        console.log("applicationInitialized")
+        mainViewLoader.source = "qrc:/uiPresenters/ClusterMainView.qml"
+    }
 
+    Loader
+    {
+        id: mainViewLoader
+        anchors.fill: parent
+
+    }
 }

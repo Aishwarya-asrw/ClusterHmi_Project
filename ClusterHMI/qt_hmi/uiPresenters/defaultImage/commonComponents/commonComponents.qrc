@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/uiPresenters/commonComponents">
+        <file>CommonContainer.qml</file>
+        <file>StatusBar.qml</file>
+        <file>ProgressbarArc.qml</file>
+    </qresource>
+</RCC>

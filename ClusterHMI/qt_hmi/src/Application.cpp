@@ -1,13 +1,12 @@
 #include "Application.h"
-
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickWindow>
 #include <QMetaObject>
 #include <QUrl>
-
 #include "vehicleDataReader/VehicleDataReader.h"
 #include "VehicleDataManager.h"
+#include <QThread>
 
 Application* Application::m_self = nullptr;
 
@@ -18,10 +17,13 @@ Application::Application(int argc, char* argv[])
     , m_window(nullptr)
     , m_vehicleDataReader(nullptr)
     , m_vehicleDataManager(nullptr)
+    , m_ResourceHandler(nullptr)
+    , m_bResourceAvailable(false)
 {
     qInfo("Application::Application");
     m_engine = new QQmlApplicationEngine();
     setContextProperty("hmiApp", this);
+    initResourceHandler();
     initVehicleInterfacePlugin();
     initUIDataReaders();
     connect(m_engine,&QQmlApplicationEngine::objectCreated,this,&Application::onObjectCreated);
@@ -32,18 +34,6 @@ Application::Application(int argc, char* argv[])
     m_app.setApplicationName("HMI");
     m_app.setOrganizationName("ASRW");
     m_app.setOrganizationDomain("Automotive");
-}
-
-Application::~Application()
-{
-    qInfo("Application::~Application");
-    delete m_vehicleDataReader;
-    m_vehicleDataReader = nullptr;
-    delete m_vehicleDataManager;
-    m_vehicleDataManager = nullptr;
-    delete m_engine;
-    m_engine = nullptr;
-    m_window = nullptr;
 }
 
 void Application::startApplication(int argc, char* argv[])
@@ -91,9 +81,18 @@ void Application::initUIDataReaders()
 
 void Application::initVehicleInterfacePlugin()
 {
-    qInfo("Application::initVehicleInterfacePlugin");
+     qDebug() << "Application::initVehicleInterfacePlugin" << "| Thread ID:" << QThread::currentThreadId();
 
     m_vehicleDataManager = new VehicleDataManager();
+}
+
+void Application::initResourceHandler()
+{
+    qDebug() << "Application::initResourceHandler" << "| Thread ID:" << QThread::currentThreadId();
+    m_ResourceHandler = new ResourceHandler;
+    setContextProperty("uiResource", m_ResourceHandler);
+    connect(m_ResourceHandler,&ResourceHandler::themeJsonLoaded,m_ResourceHandler,&ResourceHandler::loadThemeResource);
+    connect(m_ResourceHandler,&ResourceHandler::rccLoaded,this,&Application::themeResourceAvailable);
 }
 
 void Application::onObjectCreated(QObject* object, const QUrl& url)
@@ -121,6 +120,45 @@ void Application::onObjectCreated(QObject* object, const QUrl& url)
 
     m_window->show();
     m_window->showNormal();
+    m_bWindowAvailable = true;
+    if(m_bResourceAvailable)
+    {
+        QMetaObject::invokeMethod(m_window, "applicationInitialized");
+    }
+}
 
-    QMetaObject::invokeMethod(m_window, "applicationInitialized");
+void Application::themeResourceAvailable(int id, bool success)
+{
+    qInfo("Application::themeResourceAvailable id=",id,"Thread ID:" , QThread::currentThreadId());
+    m_bResourceAvailable = true;
+    if(m_bWindowAvailable && m_window)
+    {        
+        QMetaObject::invokeMethod(m_window, "applicationInitialized");
+    }
+}
+
+Application::~Application()
+{
+    qInfo("Application::~Application");
+    if(m_vehicleDataReader)
+    {
+        delete m_vehicleDataReader;
+        m_vehicleDataReader = nullptr;
+    }
+    if (m_vehicleDataManager)
+    {
+        delete m_vehicleDataManager;
+        m_vehicleDataManager = nullptr;
+    }
+    if (m_engine)
+    {
+        delete m_engine;
+        m_engine = nullptr;
+    }
+    if (m_ResourceHandler)
+    {
+        delete m_ResourceHandler;
+        m_ResourceHandler = nullptr;
+    }
+    m_window = nullptr;
 }

@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QGuiApplication>
+#include "ResourceHandler.h"
 
 class QQmlApplicationEngine;
 class QQuickWindow;
@@ -28,6 +29,7 @@ public:
 private slots:
 
     void onObjectCreated(QObject* object, const QUrl& url);
+     void themeResourceAvailable(int id, bool success);
 
 private:
 
@@ -35,6 +37,7 @@ private:
 
     void initUIDataReaders();
     void initVehicleInterfacePlugin();
+    void initResourceHandler();
 
 private:
 
@@ -44,9 +47,12 @@ private:
 
     QQmlApplicationEngine* m_engine;
     QQuickWindow*          m_window;
+    bool m_bResourceAvailable;
+    bool m_bWindowAvailable;
 
     VehicleDataReader*    m_vehicleDataReader;
     VehicleDataManager*   m_vehicleDataManager;
+    ResourceHandler* m_ResourceHandler;
 };
 
 #endif

@@ -141,16 +141,13 @@ endif()
 set(CLUSTER_HMI_SOURCES
 
     src/main.cpp
-
     src/Application.h
     src/Application.cpp
-
+    src/ResourceHandler.h
+    src/ResourceHandler.cpp
     src/vehicleDataReader/VehicleDataReader.h
     src/vehicleDataReader/VehicleDataReader.cpp
     uiPresenters/main.qrc
-
-
-
 )
 
 # ============================================================
@@ -210,6 +207,7 @@ target_link_libraries(ClusterHMI
         themeManager
         vehicleDataManager
         vehicleDataInterfacePlugin
+        resourceController
 )
 
 if(PLATFORM_SYSTEM_LIBS)
