@@ -157,6 +157,7 @@ qt_add_executable(ClusterHMI
     ${CLUSTER_HMI_SOURCES}
     assets/defaultColor/defaultColorResources.qrc
     assets/common/commonResources.qrc
+    uiPresenters/common/common.qrc
 
 )
 
@@ -245,14 +246,12 @@ if(THEME_DEFAULT_COLOR)
     add_subdirectory(uiPresenters/defaultColor)
     add_subdirectory(assets/defaultColor)
     add_subdirectory(assets/common)
+    add_subdirectory(uiPresenters/common)
 
-
-    add_dependencies(
-        ClusterHMI
-        defaultColor
-    )
+    add_dependencies(ClusterHMI defaultColor)
     add_dependencies(ClusterHMI defaultColorResources)
     add_dependencies(ClusterHMI commonResources)
+    add_dependencies(ClusterHMI common)
 
 endif()
 

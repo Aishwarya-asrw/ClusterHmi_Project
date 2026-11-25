@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/uiPresenters/common">
+        <file>Telltale.qml</file>
+    </qresource>
+</RCC>
