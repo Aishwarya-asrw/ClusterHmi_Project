@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/uiPresenters/defaultColor">
+        <file>DefaultColor.qml</file>
+        <file>OneDial.qml</file>
+        <file>TwoDial.qml</file>
+        <file>Digital.qml</file>
+        <file>TwoDialImages.qml</file>
+        <file>components/ProgressbarArcText.qml</file>
+        <file>components/ProgressbarImageText.qml</file>
+        <file>components/ProgressbarHorizontal.qml</file>
+        <file>components/ProgressbarImageHorizontal.qml</file>
+        <file>components/ProgressbarHorizantalText.qml</file>
+        <file>components/ProgressbarImageHorizontalText.qml</file>
+    </qresource>
+</RCC>

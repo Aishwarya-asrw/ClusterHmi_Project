@@ -3,5 +3,7 @@
         <file>CommonContainer.qml</file>
         <file>StatusBar.qml</file>
         <file>ProgressbarArc.qml</file>
+        <file>ProgressbarImage.qml</file>
+        <file>commonComponents.qrc</file>
     </qresource>
 </RCC>

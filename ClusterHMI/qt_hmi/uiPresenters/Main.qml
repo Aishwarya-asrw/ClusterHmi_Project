@@ -8,7 +8,7 @@ Window
     height: 720
     visible: true
     title: qsTr("Cluster HMI")
-    color: "#000000"
+    color: "#060A10"
 
     function applicationInitialized()
     {

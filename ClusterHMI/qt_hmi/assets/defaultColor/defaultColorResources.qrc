@@ -1,0 +1,21 @@
+<RCC>
+    <qresource prefix="/defaultColor">
+        <!-- Add your image and font files here -->
+        <file>images/fuel.png</file>
+        <file>images/Background.png</file>
+        <file>images/SlabR.png</file>
+        <file>images/SlabL.png</file>
+        <file>images/temp.png</file>
+        <file>images/contentbg.png</file>
+        <file>images/face.png</file>
+        <file>images/Track.png</file>
+        <file>images/Color_Track.png</file>
+        <file>images/Gray_Track.png</file>
+        <file>images/Inner_Glow_Track.png</file>
+        <file>images/Outer_Glow_Track.png</file>
+        <file>images/needle.png</file>
+        <file>images/Bar_Gray_Track.png</file>
+        <file>images/Bar_Color_Track.png</file>
+        <file>images/Bar_Mask.png</file>
+    </qresource>
+</RCC>

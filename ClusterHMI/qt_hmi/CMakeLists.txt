@@ -56,7 +56,6 @@ set(THEME_CONFIG_SRC "${CONFIG_DIR}/themeConfig.json")
 set(DEPLOY_ROOT_DIR "${WORKSPACE_ROOT}/deploy")
 set(DEPLOY_QT_HMI_DIR "${DEPLOY_ROOT_DIR}/qt_hmi")
 set(DEPLOY_QT_LIB_DIR "${DEPLOY_QT_HMI_DIR}/lib")
-
 file(MAKE_DIRECTORY "${DEPLOY_QT_HMI_DIR}")
 file(MAKE_DIRECTORY "${DEPLOY_QT_LIB_DIR}")
 set(CMAKE_AUTORCC ON)
@@ -156,6 +155,8 @@ set(CLUSTER_HMI_SOURCES
 
 qt_add_executable(ClusterHMI
     ${CLUSTER_HMI_SOURCES}
+    assets/defaultColor/defaultColorResources.qrc
+    assets/common/commonResources.qrc
 
 )
 
@@ -235,18 +236,23 @@ add_dependencies(
 # Individual Theme Flags & Subdirectories
 # ============================================================
 
-option(THEME_DEFAULT_COLOR "Compile defaultColor Theme" OFF)
+option(THEME_DEFAULT_COLOR "Compile defaultColor Theme" ON)
 option(THEME_DEFAULT_IMAGE "Compile defaultImage Theme" OFF)
 option(THEME_CLASSIC       "Compile classic Theme"      OFF)
 
 if(THEME_DEFAULT_COLOR)
 
     add_subdirectory(uiPresenters/defaultColor)
+    add_subdirectory(assets/defaultColor)
+    add_subdirectory(assets/common)
+
 
     add_dependencies(
         ClusterHMI
         defaultColor
     )
+    add_dependencies(ClusterHMI defaultColorResources)
+    add_dependencies(ClusterHMI commonResources)
 
 endif()
 

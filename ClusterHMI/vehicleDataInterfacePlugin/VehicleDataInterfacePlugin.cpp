@@ -100,13 +100,16 @@ void VehicleDataInterfacePlugin::diagnosticsThread()
             speed = 0.0F;
         }
 
-        gaugeData.speed = speed;
+        //gaugeData.speed = speed;
+        gaugeData.speed = static_cast<uint32_t>(speed);
 
+        // gaugeData.rpm =
+        //     800.0F + (speed * 20.0F);
         gaugeData.rpm =
-            800.0F + (speed * 20.0F);
+            static_cast<uint32_t>(800.0F + (speed * 20.0F));
 
-        gaugeData.fuelLevel = 75.0F;
-
+        //gaugeData.fuelLevel = 75.0F;
+        gaugeData.fuelLevel=static_cast<uint32_t>(75.0F);
         tellTaleData.seatBeltWarning =
             (static_cast<int>(speed) % 20) < 10;
 

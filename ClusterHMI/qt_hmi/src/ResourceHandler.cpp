@@ -178,14 +178,15 @@ void ResourceHandler::loadThemeResource(int id, bool success)
              << "| success " << success;
     if (success) {
         m_iRCCRequestSucessCount = 0;
-        m_iRCCRequestCount = 3;
+        m_iRCCRequestCount = 4;
         const std::string baseDir = QCoreApplication::applicationDirPath().toStdString();
         ResourceController::instance().loadRCC(baseDir+"/"+ThemeManager::getInstance().getActiveThemeName()+".rcc",
                                                ThemeManager::getInstance().getActiveThemeId());
-        ResourceController::instance().loadRCC(baseDir+"/"+ThemeManager::getInstance().getActiveThemeName()+"Resource.rcc",
+        ResourceController::instance().loadRCC(baseDir+"/"+ThemeManager::getInstance().getActiveThemeName()+"Resources.rcc",
                                                ThemeManager::getInstance().getActiveThemeId());
         ResourceController::instance().loadRCC(baseDir+"/commonComponents.rcc",
                                                ThemeManager::getInstance().getActiveThemeId());
+        ResourceController::instance().loadRCC(baseDir + "/commonResources.rcc", ThemeManager::getInstance().getActiveThemeId());
     }
 }
 
