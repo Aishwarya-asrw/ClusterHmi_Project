@@ -146,6 +146,10 @@ set(CLUSTER_HMI_SOURCES
     src/ResourceHandler.cpp
     src/vehicleDataReader/VehicleDataReader.h
     src/vehicleDataReader/VehicleDataReader.cpp
+    src/telltaleUiHandler/Telltale.cpp
+    src/telltaleUiHandler/Telltale.h
+    src/telltaleUiHandler/TelltaleUiHandler.h
+    src/telltaleUiHandler/TelltaleUiHandler.cpp
     uiPresenters/main.qrc
 )
 
@@ -176,6 +180,7 @@ target_include_directories(ClusterHMI
         ${CMAKE_CURRENT_SOURCE_DIR}
         ${CMAKE_CURRENT_SOURCE_DIR}/src
         ${CMAKE_CURRENT_SOURCE_DIR}/uiPresenters
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/telltaleUiHandler
 
         ${SYSROOT_INCLUDE_DIR}
 )

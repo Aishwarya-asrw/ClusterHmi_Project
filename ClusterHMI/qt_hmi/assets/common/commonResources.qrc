@@ -1,1 +1,7 @@
-<RCC/>
+<RCC>
+    <qresource prefix="/assets/common">
+        <file>telltaleImages/batteryWarning.png</file>
+        <file>telltaleImages/engine.png</file>
+        <file>telltaleImages/seatbelt.png</file>
+    </qresource>
+</RCC>

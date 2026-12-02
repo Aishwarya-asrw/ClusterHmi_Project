@@ -20,6 +20,8 @@ Window
     {
         id: mainViewLoader
         anchors.fill: parent
-
+        // onStatusChanged: {
+        //             console.log("mainViewLoader status:", status, "error:", errorString)
+        // }
     }
 }

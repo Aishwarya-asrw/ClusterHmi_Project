@@ -81,7 +81,7 @@ void Application::initUIDataReaders()
 
 void Application::initVehicleInterfacePlugin()
 {
-     qDebug() << "Application::initVehicleInterfacePlugin" << "| Thread ID:" << QThread::currentThreadId();
+    qDebug() << "Application::initVehicleInterfacePlugin" << "| Thread ID:" << QThread::currentThreadId();
 
     m_vehicleDataManager = new VehicleDataManager();
 }
@@ -132,7 +132,7 @@ void Application::themeResourceAvailable(int id, bool success)
     qInfo("Application::themeResourceAvailable id=",id,"Thread ID:" , QThread::currentThreadId());
     m_bResourceAvailable = true;
     if(m_bWindowAvailable && m_window)
-    {        
+    {
         QMetaObject::invokeMethod(m_window, "applicationInitialized");
     }
 }

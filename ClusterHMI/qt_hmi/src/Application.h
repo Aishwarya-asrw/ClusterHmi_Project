@@ -9,7 +9,7 @@ class QQmlApplicationEngine;
 class QQuickWindow;
 class VehicleDataReader;
 class VehicleDataManager;
-
+//class TelltaleUiHandler;
 class Application : public QObject
 {
     Q_OBJECT
@@ -37,6 +37,7 @@ private:
 
     void initUIDataReaders();
     void initVehicleInterfacePlugin();
+    //void initTelltaleUiHandler(); // <-- ADDED
     void initResourceHandler();
 
 private:
@@ -52,7 +53,9 @@ private:
 
     VehicleDataReader*    m_vehicleDataReader;
     VehicleDataManager*   m_vehicleDataManager;
+    //TelltaleUiHandler*    m_telltaleUiHandler; // <-- ADDED
     ResourceHandler* m_ResourceHandler;
+
 };
 
 #endif

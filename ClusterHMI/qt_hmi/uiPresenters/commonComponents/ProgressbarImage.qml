@@ -285,18 +285,4 @@ Item {
             antialiasing: true
         }
     }
-
-    // 11.just for testing
-    Component.onCompleted: {
-        console.log("Current sweep:", currentSweep)
-        console.log("Needle rotation:", needleRotation)
-        console.log("Current fraction:", currentFraction)
-         console.log("Database speed:", VehicleData.velspeed)
-    }
-    onValueChanged: {
-        console.log("VALUE:", value,
-                    "FRACTION:", currentFraction,
-                    "ARC:", currentSweep,
-                    "NEEDLE:", needleRotation)
-    }
 }

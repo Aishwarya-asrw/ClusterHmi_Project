@@ -1,0 +1,306 @@
+
+{
+    "positionCount": 20,
+
+    "telltales": {
+        "leftTurn": {
+            "id": 1,
+            "source": "leftTurn.png",
+            "position": 1,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "rightTurn": {
+            "id": 2,
+            "source": "rightTurn.png",
+            "position": 2,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "highBeam": {
+            "id": 3,
+            "source": "highBeam.png",
+            "position": 3,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "lowBeam": {
+            "id": 4,
+            "source": "lowBeam.png",
+            "position": 4,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "fogLampFront": {
+            "id": 5,
+            "source": "fogLampFront.png",
+            "position": 5,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "fogLampRear": {
+            "id": 6,
+            "source": "fogLampRear.png",
+            "position": 6,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "doorOpen": {
+            "id": 7,
+            "source": "doorOpen.png",
+            "position": 7,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": true
+        },
+
+        "seatBelt": {
+            "id": 8,
+            "source": "seatBelt.png",
+            "position": 8,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": true
+        },
+
+        "batteryWarning": {
+            "id": 9,
+            "source": "batteryWarning.png",
+            "position": 9,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "oilPressure": {
+            "id": 10,
+            "source": "oilPressure.png",
+            "position": 10,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "engineWarning": {
+            "id": 11,
+            "source": "engineWarning.png",
+            "position": 11,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "absWarning": {
+            "id": 12,
+            "source": "absWarning.png",
+            "position": 12,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "brakeWarning": {
+            "id": 13,
+            "source": "brakeWarning.png",
+            "position": 13,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "airbagWarning": {
+            "id": 14,
+            "source": "airbagWarning.png",
+            "position": 14,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "lowFuel": {
+            "id": 15,
+            "source": "lowFuel.png",
+            "position": 15,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "lowCoolant": {
+            "id": 16,
+            "source": "lowCoolant.png",
+            "position": 16,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "parkingBrake": {
+            "id": 17,
+            "source": "parkingBrake.png",
+            "position": 17,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "tractionControl": {
+            "id": 18,
+            "source": "tractionControl.png",
+            "position": 18,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "cruiseControl": {
+            "id": 19,
+            "source": "cruiseControl.png",
+            "position": 19,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "ecoMode": {
+            "id": 20,
+            "source": "ecoMode.png",
+            "position": 20,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "hillAssist": {
+            "id": 21,
+            "source": "hillAssist.png",
+            "position": 1,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "tpmsWarning": {
+            "id": 22,
+            "source": "tpmsWarning.png",
+            "position": 2,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "immobilizer": {
+            "id": 23,
+            "source": "immobilizer.png",
+            "position": 3,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "washerFluid": {
+            "id": 24,
+            "source": "washerFluid.png",
+            "position": 4,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "steeringWarning": {
+            "id": 25,
+            "source": "steeringWarning.png",
+            "position": 5,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "transmissionWarning": {
+            "id": 26,
+            "source": "transmissionWarning.png",
+            "position": 6,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "escWarning": {
+            "id": 27,
+            "source": "escWarning.png",
+            "position": 7,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "engineOverheat": {
+            "id": 28,
+            "source": "engineOverheat.png",
+            "position": 8,
+            "priority": 2,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "reverseGear": {
+            "id": 29,
+            "source": "reverseGear.png",
+            "position": 9,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        },
+
+        "sportMode": {
+            "id": 30,
+            "source": "sportMode.png",
+            "position": 10,
+            "priority": 1,
+            "bulbcheck": true,
+            "status": 0,
+            "hasDependency": false
+        }
+    }
+}
